@@ -1,0 +1,6 @@
+{
+  "name": "CONTIGO — Una historia de dos",
+  "description": "Una experiencia romántica digital, interactiva y cinematográfica de Isai para Sara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

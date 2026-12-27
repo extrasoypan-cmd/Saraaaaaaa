@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080507;
+  --color-velvet: #11090d;
+  --color-velvet-soft: #1a0d13;
+  --color-wine: #6b1426;
+  --color-wine-bright: #8c1d35;
+  --color-rose-soft: #e8b8c0;
+  --color-rose-muted: #c98a96;
+  --color-ivory: #f6efea;
+  --color-ivory-muted: #cbbcb4;
+  --color-gold: #c9a46b;
+  --color-gold-soft: #e6cca0;
+  --font-serif-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #080507;
+  color: #f6efea;
+  font-family: var(--font-sans-body);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #080507;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #080507;
+  color: #f6efea;
+  font-family: var(--font-sans-body);
+  overflow-x: clip;
+  margin: 0;
+  min-height: 100dvh;
+}
+
+.font-display {
+  font-family: var(--font-serif-display);
+}
+
+.font-body {
+  font-family: var(--font-sans-body);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Sutil iluminación ambiental cinematográfica */
+.ambient-wine-glow {
+  background:
+    radial-gradient(60% 45% at 50% 12%, rgba(140, 29, 53, 0.24), transparent 70%),
+    radial-gradient(45% 40% at 15% 75%, rgba(107, 20, 38, 0.16), transparent 70%),
+    radial-gradient(40% 35% at 88% 60%, rgba(201, 164, 107, 0.08), transparent 72%);
+}
+
+.paper-texture {
+  background-color: #f4ebe3;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(201, 164, 107, 0.08), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(140, 29, 53, 0.05), transparent 50%),
+    linear-gradient(180deg, rgba(255, 252, 249, 0.65) 0%, rgba(235, 222, 211, 0.45) 100%);
+}
+
+/* Sutil viñeta cinematográfica sin costo de rasterización por píxel */
+.film-grain {
+  background-image: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Transición cinematográfica de entrada desde la introducción */
+@keyframes introVeilSweep {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+.animate-veil-sweep {
+  animation: introVeilSweep 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+@keyframes softAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-appear {
+  animation: softAppear 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heartBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-heart-bloom {
+  animation: heartBloom 450ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes letterLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-letter-line {
+  animation: letterLineReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tinyHeartDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.7);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x, 10px), -110px, 0) scale(1.1);
+  }
+}
+
+.animate-heart-drift {
+  animation: tinyHeartDrift var(--drift-duration, 9s) ease-in-out infinite;
+}
+
+/* Animaciones distintas para cada fotografía de Nuestra Historia */
+.story-reveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 900ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1050ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 1000ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.story-reveal[data-anim="fade-rise"] {
+  transform: translateY(34px);
+}
+
+.story-reveal[data-anim="polaroid-drift"] {
+  transform: translateX(28px) rotate(3.2deg) translateY(20px);
+}
+
+.story-reveal[data-anim="curtain-reveal"] {
+  clip-path: inset(12% 0% 12% 0% round 4px);
+  transform: translateY(22px) rotate(-1.8deg);
+}
+
+.story-reveal[data-anim="soft-tilt"] {
+  transform: translateX(-24px) rotate(-3deg) scale(0.96);
+  filter: blur(4px);
+}
+
+.story-reveal[data-anim="cinema-scale"] {
+  transform: scale(0.91) translateY(28px);
+}
+
+.story-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  clip-path: inset(0% 0% 0% 0% round 4px);
+  filter: blur(0);
+}
+
+/* Sello de lacre y solapa 3D del sobre */
+.envelope-perspective {
+  perspective: 1200px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-flap.is-open {
+  transform: rotateX(176deg);
+}
+
+/* Respetar accesibilidad y preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .story-reveal,
+  .animate-gentle-float,
+  .animate-soft-appear,
+  .animate-heart-bloom,
+  .animate-letter-line,
+  .animate-heart-drift,
+  .animate-veil-sweep,
+  .envelope-flap {
+    animation: none !important;
+    transition: opacity 200ms ease !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Scrollbar discreta y elegante */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080507;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 164, 107, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 164, 107, 0.5);
+}
+
+/* Safe area para teléfonos Android con notch o barra inferior */
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
